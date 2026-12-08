@@ -1,7 +1,6 @@
 import { type WidgetId } from "./constants"
 // --- Tables de référence ---
 
-
 export type User = {
     first_name: string
     last_name: string

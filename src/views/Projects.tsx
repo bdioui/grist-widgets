@@ -1512,6 +1512,7 @@ export type ProjectDetailSheetProps = {
     onActionLinkRemoved?: (linkId: number) => void
     onChangeProjectPartners: (cardId: number, list: ProjectPartnerFull[]) => void
     allFormations: Formation[]
+    onFormationCreated?: (f: Formation) => void
     onTodosChanged?: (cardId: number, lists: (ToDoList & { items: ToDoItem[] })[]) => void
     onMemberLinkChanged?: (cardId: number, links: MemberActionCard[]) => void
     allocations: ProjectExpanse[]
@@ -1559,7 +1560,7 @@ function SortableTab({ mode, label, icon, isActive, isEmpty, onActivate, onRemov
     )
 }
 
-export function ProjectDetailSheet({ projects, project, open, onClose, onUpdated, onDeleted, onAgreementAdded, onAgreementUpdated, onAgreementDeleted, onChangeProjectPartners, partners, cardProjectPartners, finances, projectCalls, axes, statuses, members, toDoProgress, memberLinks, projectTimes, axis, onMemberRemove, onOpen: _onOpen, onMemberCreated, onPartnerCreated, onTimeEntryAdded, onTimeEntryUpdated, onTimeEntryDeleted, allFormations, onTodosChanged, onMemberLinkChanged, onActionLinkAdded, onActionLinkRemoved, allocations, onAllocationChange}: ProjectDetailSheetProps) {
+export function ProjectDetailSheet({ projects, project, open, onClose, onUpdated, onDeleted, onAgreementAdded, onAgreementUpdated, onAgreementDeleted, onChangeProjectPartners, partners, cardProjectPartners, finances, projectCalls, axes, statuses, members, toDoProgress, memberLinks, projectTimes, axis, onMemberRemove, onOpen: _onOpen, onMemberCreated, onPartnerCreated, onTimeEntryAdded, onTimeEntryUpdated, onTimeEntryDeleted, allFormations, onFormationCreated, onTodosChanged, onMemberLinkChanged, onActionLinkAdded, onActionLinkRemoved, allocations, onAllocationChange}: ProjectDetailSheetProps) {
     const [agreements,   setAgreements]   = useState<AgreementFull[]>([])
     const [kpis, setKpis] = useState<Kpi[]>([])
     const [kpiEntries, setKpiEntries] = useState<KpiEntry[]>([])
@@ -2826,6 +2827,7 @@ export function ProjectDetailSheet({ projects, project, open, onClose, onUpdated
                                 onSaved={(f, link) => {
                                     setFormations(prev => [...prev, f])
                                     setFormationLinks(prev => [...prev, link])
+                                    onFormationCreated?.(f)
                                     setShowCreateFormation(false)
                                 }}
                                 onCancel={() => setShowCreateFormation(false)}
@@ -5488,6 +5490,7 @@ export default function Projects() {
                 onTimeEntryUpdated={e => setTimeEntries(prev => prev.map(x => x.id === e.id ? e : x))}
                 onTimeEntryDeleted={id => setTimeEntries(prev => prev.filter(e => e.id !== id))}
                 allFormations={allFormations}
+                onFormationCreated={f => setAllFormations(prev => [...prev, f])}
                 onTodosChanged={onTodosChanged}
                 onActionLinkAdded={link => setActionLinks(prev => [...prev, link])}
                 onActionLinkRemoved={linkId => setActionLinks(prev => prev.filter(l => l.id !== linkId))}
